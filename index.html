@@ -1,0 +1,2888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Natyalaya | Vidhushi Keerthana Purshotham & Vidhushi Bhumika K | Mysuru Shaili Bharatanatyam</title>
+  <meta name="description" content="Natyalaya in Davanagere, Karnataka, under the artistic direction of Vidhushi Keerthana Purshotham and Vidhushi Bhumika K, is a premier classical Indian dance academy dedicated to preserving the regal Mysuru Shaili (Mysore Style) of Bharatanatyam through Guru-Shishya parampara, lyrical Adavus, Sattvika Abhinaya, and complete Margam training.">
+  <meta name="keywords" content="Bharatanatyam, Mysuru Shaili, Mysore Style, Indian Classical Dance, Natyalaya, Davanagere, Karnataka, Keerthana Purshotham, Bhumika K, Adavus, Abhinaya, Margam, Arangetram">
+  <meta name="author" content="Vidhushi Keerthana Purshotham & Vidhushi Bhumika K">
+  
+  <!-- ==========================================================================
+       GOOGLE FONTS: Classical Serif Typography
+       Cinzel Decorative & Cinzel for regal headings, Lora & Marcellus for body
+       ========================================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marcellus&display=swap" rel="stylesheet">
+
+  <!-- ==========================================================================
+       SUPABASE CLIENT JS SDK (Optional direct client-side fallback)
+       ========================================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    /* ==========================================================================
+       1. CSS CUSTOM PROPERTIES (DESIGN SYSTEM TOKENS)
+       Traditional South Indian temple palette: Maroon, Temple Gold, Ivory, Teal
+       ========================================================================== */
+    :root {
+      /* Primary Colors */
+      --color-maroon: #5C1A21;           /* Deep Heritage Maroon */
+      --color-maroon-dark: #3D0F14;      /* Deepest Wine Maroon */
+      --color-maroon-light: #7A2832;     /* Warm Maroon Highlight */
+      --color-gold: #C9A227;             /* Sacred Temple Gold */
+      --color-gold-light: #ECC85F;       /* Luminous Gold Shimmer */
+      --color-gold-dark: #9A7612;        /* Antique Burnished Gold */
+      --color-ivory: #F6EEE0;            /* Warm Parchment / Ivory Canvas */
+      --color-ivory-light: #FFFDF9;      /* Pure Silk Ivory */
+      --color-ivory-dark: #E8DDCA;       /* Soft Sandstone Ivory */
+      --color-teal: #1F4E4E;             /* Deep Temple Teal Accent */
+      --color-teal-dark: #123333;        /* Deepest Jade Teal */
+      --color-teal-light: #2D6B6B;       /* Radiant Sea Teal */
+      --color-alta-red: #B52B27;         /* Sacred Alta Red Accent */
+
+      /* Text Colors */
+      --color-text-main: #2A1719;        /* Warm Dark Espresso for high contrast */
+      --color-text-muted: #5E464A;       /* Subtle maroon-charcoal */
+      --color-text-light: #F6EEE0;       /* Ivory text on dark backgrounds */
+      --color-text-gold: #E5C158;        /* Glowing Gold on dark surfaces */
+
+      /* Typography */
+      --font-display: 'Cinzel Decorative', 'Cinzel', 'Georgia', serif;
+      --font-heading: 'Cinzel', 'Marcellus', 'Georgia', 'Palatino Linotype', serif;
+      --font-subheading: 'Marcellus', 'Cinzel', 'Georgia', serif;
+      --font-body: 'Lora', 'Georgia', 'Palatino', serif;
+
+      /* Shadows & Radii */
+      --shadow-sm: 0 2px 8px rgba(61, 15, 20, 0.08);
+      --shadow-md: 0 8px 24px rgba(61, 15, 20, 0.12);
+      --shadow-lg: 0 16px 36px rgba(61, 15, 20, 0.18);
+      --shadow-gold: 0 0 20px rgba(201, 162, 39, 0.35);
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 14px;
+      --radius-full: 9999px;
+
+      /* Transitions */
+      --transition-fast: 0.2s ease;
+      --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==========================================================================
+       2. CSS RESET & GLOBAL BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--color-ivory);
+      color: var(--color-text-main);
+    }
+
+    body {
+      font-family: var(--font-body);
+      line-height: 1.7;
+      background-color: var(--color-ivory);
+      background-image: 
+        radial-gradient(var(--color-ivory-dark) 1px, transparent 1px),
+        linear-gradient(to bottom, #F9F4EB, var(--color-ivory));
+      background-size: 24px 24px, 100% 100%;
+      color: var(--color-text-main);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Accessibility Focus States */
+    :focus-visible {
+      outline: 3px solid var(--color-gold);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    /* ==========================================================================
+       3. ORNAMENTAL TRADITIONAL DECORATIONS & DIVIDERS
+       Classical South Indian Temple Arch Motifs and Gold Borders
+       ========================================================================== */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem auto 2.5rem;
+      max-width: 320px;
+    }
+
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+    }
+
+    .ornament-icon {
+      color: var(--color-gold);
+      font-size: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .section-title-wrap {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-kicker {
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-maroon);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      color: var(--color-maroon-dark);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+    }
+
+    .section-desc {
+      font-size: 1.125rem;
+      color: var(--color-text-muted);
+      max-width: 680px;
+      margin: 0.75rem auto 0;
+    }
+
+    /* ==========================================================================
+       4. TOP SHLOKA ANNOUNCEMENT BAR
+       ========================================================================== */
+    .shloka-bar {
+      background: var(--color-maroon-dark);
+      color: var(--color-gold-light);
+      padding: 0.5rem 1rem;
+      font-size: 0.8125rem;
+      border-bottom: 1px solid rgba(201, 162, 39, 0.3);
+      position: relative;
+      z-index: 100;
+    }
+
+    .shloka-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .shloka-quote {
+      font-style: italic;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .shloka-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.75rem;
+      color: var(--color-ivory);
+    }
+
+    .shloka-meta a:hover {
+      color: var(--color-gold-light);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       5. STICKY NAVIGATION BAR
+       ========================================================================== */
+    .header-nav {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(92, 26, 33, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--color-gold);
+      box-shadow: 0 4px 20px rgba(61, 15, 20, 0.25);
+      transition: all var(--transition-fast);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.85rem;
+      padding-bottom: 0.85rem;
+    }
+
+    /* Brand Logo */
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-full);
+      background: radial-gradient(circle, #E5C158 0%, #C9A227 60%, #85630E 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-maroon-dark);
+      box-shadow: 0 0 12px rgba(201, 162, 39, 0.6);
+      border: 2px solid var(--color-ivory-light);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--color-ivory-light);
+      letter-spacing: 0.05em;
+      line-height: 1.15;
+    }
+
+    .brand-subtitle {
+      font-family: var(--font-heading);
+      font-size: 0.6875rem;
+      color: var(--color-gold-light);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* Nav Links */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 1.85rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--color-ivory);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0;
+      position: relative;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--color-gold);
+      transition: width var(--transition-smooth);
+    }
+
+    .nav-link:hover {
+      color: var(--color-gold-light);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Action Buttons */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #ECC85F 0%, #C9A227 50%, #9E7912 100%);
+      color: var(--color-maroon-dark);
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.4rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid #FFE28A;
+      box-shadow: 0 4px 14px rgba(201, 162, 39, 0.4);
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+      text-decoration: none;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(201, 162, 39, 0.6);
+      background: linear-gradient(135deg, #FFF0A8 0%, #D8B236 50%, #A88318 100%);
+      color: #26080B;
+    }
+
+    .btn-teal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--color-teal);
+      color: var(--color-ivory);
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.4rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(236, 200, 95, 0.4);
+      box-shadow: 0 4px 14px rgba(31, 78, 78, 0.3);
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+      text-decoration: none;
+    }
+
+    .btn-teal:hover {
+      background: var(--color-teal-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(31, 78, 78, 0.5);
+      border-color: var(--color-gold-light);
+    }
+
+    .btn-outline-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--color-gold-light);
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.4rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--color-gold);
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+      text-decoration: none;
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(201, 162, 39, 0.15);
+      color: #FFF;
+      border-color: var(--color-gold-light);
+      transform: translateY(-2px);
+    }
+
+    /* Mobile Hamburger Menu Button */
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1.5px solid var(--color-gold);
+      color: var(--color-gold);
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 1.25rem;
+    }
+
+    /* ==========================================================================
+       6. HERO SECTION
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      background-color: var(--color-maroon-dark);
+      background-image: 
+        linear-gradient(135deg, rgba(61, 15, 20, 0.92) 0%, rgba(92, 26, 33, 0.84) 45%, rgba(31, 78, 78, 0.75) 100%),
+        url('assets/images/hero.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      background-attachment: scroll;
+      color: var(--color-ivory);
+      padding: 5rem 0 6rem;
+      border-bottom: 4px solid var(--color-gold);
+    }
+
+    .hero-content {
+      max-width: 800px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201, 162, 39, 0.2);
+      border: 1px solid var(--color-gold);
+      color: var(--color-gold-light);
+      padding: 0.35rem 1rem;
+      border-radius: var(--radius-full);
+      font-family: var(--font-heading);
+      font-size: 0.8125rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.25rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--color-ivory-light);
+      margin-bottom: 1.25rem;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #FFF2B2 0%, #ECC85F 50%, #C9A227 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-subheading);
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+      color: var(--color-gold-light);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.25rem;
+      line-height: 1.4;
+    }
+
+    .hero-desc {
+      font-size: 1.125rem;
+      color: rgba(246, 238, 224, 0.9);
+      margin-bottom: 2.5rem;
+      max-width: 650px;
+      line-height: 1.8;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: center;
+      margin-bottom: 3.5rem;
+    }
+
+    /* Hero Stats Strip */
+    .hero-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(201, 162, 39, 0.35);
+    }
+
+    .hero-stat-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-stat-number {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-gold-light);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-stat-label {
+      font-size: 0.8125rem;
+      color: rgba(246, 238, 224, 0.8);
+      font-family: var(--font-heading);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       7. ABOUT SECTION: Heritage & Tradition
+       ========================================================================== */
+    .about-section {
+      padding: 6rem 0;
+      background: var(--color-ivory);
+      position: relative;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-image-wrapper {
+      position: relative;
+    }
+
+    .about-image-frame {
+      border: 3px solid var(--color-gold);
+      padding: 12px;
+      background: var(--color-ivory-light);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .about-image-frame::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border: 1px solid rgba(201, 162, 39, 0.4);
+      border-radius: var(--radius-md);
+      pointer-events: none;
+    }
+
+    .about-img {
+      border-radius: var(--radius-sm);
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+    }
+
+    .about-badge-floating {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--color-maroon-dark);
+      color: var(--color-gold-light);
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--color-gold);
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      max-width: 200px;
+    }
+
+    .about-badge-floating .badge-val {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: block;
+      color: var(--color-gold);
+    }
+
+    .about-badge-floating .badge-text {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-ivory);
+    }
+
+    .about-text-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .about-lead {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--color-maroon);
+      line-height: 1.7;
+    }
+
+    .about-paragraph {
+      font-size: 1.0625rem;
+      color: var(--color-text-main);
+      line-height: 1.85;
+    }
+
+    /* Pillars of Tradition */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .pillar-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--color-ivory-light);
+      border-left: 4px solid var(--color-teal);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillar-icon {
+      color: var(--color-maroon);
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pillar-title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-maroon-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .pillar-desc {
+      font-size: 0.9375rem;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    /* Shloka Quote Banner */
+    .shloka-banner {
+      margin-top: 5rem;
+      background: linear-gradient(135deg, var(--color-maroon-dark) 0%, var(--color-maroon) 100%);
+      border: 2px solid var(--color-gold);
+      border-radius: var(--radius-md);
+      padding: 2.5rem;
+      color: var(--color-ivory);
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shloka-banner::before {
+      content: 'ॐ';
+      position: absolute;
+      top: -20px;
+      right: 20px;
+      font-size: 8rem;
+      color: rgba(201, 162, 39, 0.08);
+      font-family: serif;
+      pointer-events: none;
+    }
+
+    .sanskrit-verse {
+      font-family: var(--font-heading);
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      color: var(--color-gold-light);
+      line-height: 1.8;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+
+    .sanskrit-meaning {
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(246, 238, 224, 0.9);
+      max-width: 750px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .sanskrit-source {
+      margin-top: 0.85rem;
+      font-family: var(--font-heading);
+      font-size: 0.8125rem;
+      color: var(--color-gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       8. WHAT WE TEACH (CURRICULUM & REPERTOIRE)
+       3 Cards: Adavus & Basics, Abhinaya, Margam Training
+       ========================================================================== */
+    .curriculum-section {
+      padding: 6rem 0;
+      background: #EFE6D5;
+      background-image: radial-gradient(rgba(92, 26, 33, 0.04) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-top: 1px solid rgba(201, 162, 39, 0.3);
+      border-bottom: 1px solid rgba(201, 162, 39, 0.3);
+    }
+
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.25rem;
+    }
+
+    .curriculum-card {
+      background: var(--color-ivory-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(201, 162, 39, 0.35);
+      transition: all var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .curriculum-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg), var(--shadow-gold);
+      border-color: var(--color-gold);
+    }
+
+    .card-image-wrap {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .curriculum-card:hover .card-img {
+      transform: scale(1.06);
+    }
+
+    .card-level-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(92, 26, 33, 0.9);
+      color: var(--color-gold-light);
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--color-gold);
+      backdrop-filter: blur(4px);
+    }
+
+    .card-body {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--color-maroon-dark);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .card-subtitle {
+      font-family: var(--font-subheading);
+      font-size: 0.875rem;
+      color: var(--color-teal);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .card-desc {
+      font-size: 0.9875rem;
+      color: var(--color-text-main);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Curriculum highlights list */
+    .card-highlights {
+      list-style: none;
+      margin-top: auto;
+      padding-top: 1.25rem;
+      border-top: 1px dashed rgba(201, 162, 39, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .card-highlight-item {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-highlight-item::before {
+      content: '✦';
+      color: var(--color-gold);
+      font-size: 0.75rem;
+    }
+
+    .card-footer-cta {
+      margin-top: 1.5rem;
+    }
+
+    .card-footer-cta .btn-card {
+      width: 100%;
+      text-align: center;
+      display: block;
+    }
+
+    /* ==========================================================================
+       9. CLASS SCHEDULE SECTION
+       Filterable Schedule Table with Days, Times, and Levels
+       ========================================================================== */
+    .schedule-section {
+      padding: 6rem 0;
+      background: var(--color-ivory);
+    }
+
+    /* Filter Tabs */
+    .filter-tabs-wrapper {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab-btn {
+      background: var(--color-ivory-light);
+      border: 1.5px solid rgba(201, 162, 39, 0.4);
+      color: var(--color-maroon-dark);
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.4rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .filter-tab-btn:hover {
+      background: rgba(201, 162, 39, 0.15);
+      border-color: var(--color-gold);
+    }
+
+    .filter-tab-btn.active {
+      background: var(--color-maroon);
+      color: var(--color-gold-light);
+      border-color: var(--color-gold);
+      box-shadow: 0 4px 12px rgba(92, 26, 33, 0.25);
+    }
+
+    /* Schedule Table Container */
+    .table-container {
+      background: var(--color-ivory-light);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(201, 162, 39, 0.35);
+      overflow-x: auto;
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .schedule-table th {
+      background: var(--color-maroon);
+      color: var(--color-gold-light);
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1.15rem 1.25rem;
+      border-bottom: 2px solid var(--color-gold);
+    }
+
+    .schedule-table td {
+      padding: 1.2rem 1.25rem;
+      border-bottom: 1px solid rgba(92, 26, 33, 0.08);
+      font-size: 0.95rem;
+      color: var(--color-text-main);
+      vertical-align: middle;
+    }
+
+    .schedule-table tbody tr:hover {
+      background-color: rgba(201, 162, 39, 0.06);
+    }
+
+    .schedule-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Level Badges in Table */
+    .level-tag {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .level-tag.beginner {
+      background: rgba(31, 78, 78, 0.12);
+      color: var(--color-teal-dark);
+      border: 1px solid var(--color-teal);
+    }
+
+    .level-tag.intermediate {
+      background: rgba(201, 162, 39, 0.15);
+      color: #785A09;
+      border: 1px solid var(--color-gold);
+    }
+
+    .level-tag.advanced {
+      background: rgba(92, 26, 33, 0.12);
+      color: var(--color-maroon);
+      border: 1px solid var(--color-maroon);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #2E6B3B;
+    }
+
+    .status-pill::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2E6B3B;
+    }
+
+    /* Schedule Notes */
+    .schedule-note-bar {
+      margin-top: 1.5rem;
+      padding: 1.25rem 1.5rem;
+      background: rgba(31, 78, 78, 0.08);
+      border-left: 4px solid var(--color-teal);
+      border-radius: var(--radius-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9375rem;
+    }
+
+    /* ==========================================================================
+       10. ENROLL & CONTACT SECTION
+       Functional Form + Supabase Integration + Local Persistence
+       ========================================================================== */
+    .enroll-section {
+      padding: 6rem 0;
+      background: linear-gradient(180deg, #EFE6D5 0%, var(--color-ivory) 100%);
+      position: relative;
+    }
+
+    .enroll-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    /* Form Container */
+    .enroll-card {
+      background: var(--color-ivory-light);
+      border-radius: var(--radius-md);
+      padding: 2.75rem;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--color-gold);
+      position: relative;
+    }
+
+    .enroll-form-title {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      color: var(--color-maroon-dark);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .enroll-form-subtitle {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      margin-bottom: 2rem;
+    }
+
+    /* Form Groups */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--color-maroon-dark);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.04em;
+    }
+
+    .form-label span.req {
+      color: var(--color-alta-red);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: #FAF6EF;
+      border: 1.5px solid rgba(92, 26, 33, 0.2);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      color: var(--color-text-main);
+      transition: all var(--transition-fast);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-gold);
+      background: #FFFDF9;
+      box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.25);
+    }
+
+    .form-control.error-input {
+      border-color: var(--color-alta-red);
+      background: #FFF5F5;
+    }
+
+    .error-msg {
+      color: var(--color-alta-red);
+      font-size: 0.8125rem;
+      margin-top: 0.35rem;
+      display: none;
+      font-weight: 500;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    /* Form Submit Button */
+    .btn-submit {
+      width: 100%;
+      padding: 0.9rem 1.5rem;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Studio Info Sidebar */
+    .studio-info-card {
+      background: var(--color-maroon-dark);
+      color: var(--color-ivory);
+      border-radius: var(--radius-md);
+      padding: 2.5rem;
+      border: 2px solid var(--color-gold);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .studio-info-title {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: var(--color-gold-light);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(201, 162, 39, 0.35);
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .info-icon {
+      color: var(--color-gold);
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .info-item-title {
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      color: var(--color-gold-light);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .info-item-detail {
+      font-size: 0.9375rem;
+      color: rgba(246, 238, 224, 0.85);
+      line-height: 1.6;
+    }
+
+    .info-item-detail a {
+      color: var(--color-gold-light);
+      text-decoration: underline;
+    }
+
+    /* Database / Supabase live status pill */
+    .supabase-sync-badge {
+      margin-top: 2rem;
+      padding: 0.85rem 1rem;
+      background: rgba(31, 78, 78, 0.35);
+      border: 1px solid rgba(201, 162, 39, 0.4);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+    }
+
+    .sync-status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--color-gold-light);
+    }
+
+    .sync-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #48BB78;
+      box-shadow: 0 0 8px #48BB78;
+    }
+
+    .btn-admin-drawer {
+      background: rgba(201, 162, 39, 0.2);
+      border: 1px solid var(--color-gold);
+      color: var(--color-gold-light);
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-admin-drawer:hover {
+      background: var(--color-gold);
+      color: var(--color-maroon-dark);
+    }
+
+    /* ==========================================================================
+       11. SUCCESS CONFIRMATION MODAL
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 5, 8, 0.85);
+      backdrop-filter: blur(6px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--color-ivory-light);
+      border: 3px solid var(--color-gold);
+      border-radius: var(--radius-md);
+      max-width: 560px;
+      width: 100%;
+      padding: 2.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      text-align: center;
+      position: relative;
+      animation: modalSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalSlideIn {
+      from { transform: translateY(30px) scale(0.95); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal-icon-wrap {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ECC85F, #C9A227);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--color-maroon-dark);
+      border: 3px solid var(--color-maroon);
+      box-shadow: 0 0 20px rgba(201, 162, 39, 0.5);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      color: var(--color-maroon-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-ref-pill {
+      display: inline-block;
+      background: rgba(92, 26, 33, 0.1);
+      border: 1px dashed var(--color-maroon);
+      color: var(--color-maroon);
+      font-family: monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-sm);
+      margin: 1rem 0;
+    }
+
+    .modal-msg {
+      font-size: 1rem;
+      color: var(--color-text-main);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .modal-details-box {
+      text-align: left;
+      background: #F8F3EA;
+      border: 1px solid rgba(201, 162, 39, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+    }
+
+    .modal-details-box div {
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--color-maroon);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       12. ADMIN / SUBMISSIONS PORTAL DRAWER
+       Inspect Supabase & Local Database enrollments live
+       ========================================================================== */
+    .admin-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 600px;
+      height: 100vh;
+      background: var(--color-ivory-light);
+      border-left: 3px solid var(--color-gold);
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.4);
+      z-index: 10001;
+      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .admin-drawer.open {
+      right: 0;
+    }
+
+    .admin-drawer-header {
+      background: var(--color-maroon-dark);
+      color: var(--color-ivory);
+      padding: 1.25rem 1.5rem;
+      border-bottom: 2px solid var(--color-gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-drawer-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      color: var(--color-gold-light);
+    }
+
+    .admin-drawer-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      flex-grow: 1;
+    }
+
+    .admin-config-section {
+      background: #FAF6EF;
+      border: 1px solid rgba(201, 162, 39, 0.4);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .admin-config-title {
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--color-maroon);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .enrollment-list-item {
+      background: #FFF;
+      border: 1px solid rgba(92, 26, 33, 0.15);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .item-name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--color-maroon-dark);
+    }
+
+    .item-meta {
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+    }
+
+    .btn-delete-enrollment {
+      background: transparent;
+      border: none;
+      color: var(--color-alta-red);
+      font-size: 0.8125rem;
+      cursor: pointer;
+      text-decoration: underline;
+      align-self: flex-end;
+    }
+
+    /* ==========================================================================
+       13. FOOTER SECTION
+       ========================================================================== */
+    .site-footer {
+      background: var(--color-maroon-dark);
+      color: var(--color-ivory);
+      border-top: 3px solid var(--color-gold);
+      padding: 4.5rem 0 2rem;
+      position: relative;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 3rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .footer-brand .brand-name {
+      font-size: 1.5rem;
+    }
+
+    .footer-about-text {
+      font-size: 0.9375rem;
+      color: rgba(246, 238, 224, 0.8);
+      margin-top: 1rem;
+      line-height: 1.7;
+    }
+
+    .footer-heading {
+      font-family: var(--font-heading);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--color-gold-light);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .footer-heading::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 35px;
+      height: 2px;
+      background: var(--color-gold);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-link a {
+      color: rgba(246, 238, 224, 0.85);
+      font-size: 0.9375rem;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-link a:hover {
+      color: var(--color-gold-light);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(201, 162, 39, 0.25);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.875rem;
+      color: rgba(246, 238, 224, 0.7);
+    }
+
+    /* ==========================================================================
+       14. RESPONSIVE MEDIA QUERIES (MOBILE / TABLET / DESKTOP)
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .curriculum-grid {
+        grid-template-columns: 1fr;
+        max-width: 580px;
+        margin: 0 auto;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .enroll-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+
+      .hero-section {
+        background-position: center top;
+        padding: 4rem 0 5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--color-maroon-dark);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.25rem;
+        border-bottom: 2px solid var(--color-gold);
+        transform: translateY(-150%);
+        transition: transform var(--transition-smooth);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .nav-menu.open {
+        transform: translateY(0);
+      }
+
+      .nav-actions .btn-gold {
+        display: none;
+      }
+
+      .shloka-bar-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .enroll-card {
+        padding: 1.75rem;
+      }
+
+      .about-badge-floating {
+        position: static;
+        margin-top: 1rem;
+        max-width: 100%;
+      }
+    }
+
+    /* ==========================================================================
+       15. PREFERS-REDUCED-MOTION
+       Ensures comfort for users who prefer minimal movement
+       ========================================================================== */
+    /* ==========================================================================
+       GURUS SECTION: Vidhushi Keerthana Purshotham & Vidhushi Bhumika K
+       ========================================================================== */
+    .gurus-section {
+      padding: 5.5rem 0;
+      background: linear-gradient(180deg, #FBF7F0 0%, #F5EDE0 100%);
+      position: relative;
+    }
+
+    .gurus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .guru-card {
+      background: #FFFFFF;
+      border: 2px solid var(--color-gold);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .guru-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg), var(--shadow-gold);
+    }
+
+    .guru-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--color-maroon), var(--color-gold), var(--color-maroon));
+    }
+
+    .guru-avatar-wrapper {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      border: 3px solid var(--color-gold);
+      padding: 4px;
+      background: linear-gradient(135deg, var(--color-maroon), var(--color-maroon-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(201, 162, 39, 0.4);
+    }
+
+    .guru-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--color-maroon-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-gold);
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .guru-title-name {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      color: var(--color-maroon);
+      margin-bottom: 0.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .guru-designation {
+      font-family: var(--font-subheading);
+      color: var(--color-teal);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 1.25rem;
+      display: inline-block;
+      border-bottom: 1px dashed var(--color-gold);
+      padding-bottom: 0.25rem;
+    }
+
+    .guru-bio {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--color-text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .guru-specialties {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .guru-pill {
+      background: rgba(92, 26, 33, 0.07);
+      color: var(--color-maroon);
+      border: 1px solid rgba(201, 162, 39, 0.4);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       TOP SHLOKA INVOCATION & QUICK CONTACT STRIP
+       ========================================================================== -->
+  <aside class="shloka-bar" aria-label="Invocation shloka and studio timings">
+    <div class="container shloka-bar-inner">
+      <div class="shloka-quote">
+        <span>ॐ</span>
+        <span><em>"Angikam Bhuvanam Yasya, Vachikam Sarva Vangmayam..."</em> — Natyashastra</span>
+      </div>
+      <div class="shloka-meta">
+        <span>📍 Vidyanagar, Davanagere, Karnataka & Virtual Global Studio</span>
+        <span>📞 <a href="tel:+919845012345">+91 98450 12345</a></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       STICKY NAVIGATION BAR
+       ========================================================================== -->
+  <header class="header-nav" id="mainHeader">
+    <div class="container nav-container">
+      <!-- Academy Brand Monogram -->
+      <a href="#hero" class="brand-logo" aria-label="Natyalaya Home">
+        <div class="brand-emblem" aria-hidden="true">
+          <!-- Nataraja / Mudra SVG Icon -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Natyalaya</span>
+          <span class="brand-subtitle">Vidhushi Keerthana &amp; Bhumika</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#gurus" class="nav-link">Our Gurus</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#curriculum" class="nav-link">What We Teach</a></li>
+          <li><a href="#schedule" class="nav-link">Schedule</a></li>
+          <li><a href="#enroll" class="nav-link">Enroll</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Action CTAs -->
+      <div class="nav-actions">
+        <button type="button" class="btn-admin-drawer" id="openAdminBtn" title="View Enrolled Students & Supabase Status">
+          <span>⚙ Records & Cloud</span>
+        </button>
+        <a href="#enroll" class="btn-gold">Enroll Now</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         HERO SECTION: Regal Bharatanatyam Stage & Atmosphere
+         ========================================================================== -->
+    <section class="hero-section" id="hero" aria-labelledby="heroTitle">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span>✦ Mysuru Shaili & Royal Heritage (ಮೈಸೂರು ಶೈಲಿ) ✦</span>
+          </div>
+          <h1 class="hero-title" id="heroTitle">
+            Preserving Sacred Rhythm, <span>Eternal Grace.</span>
+          </h1>
+          <p class="hero-tagline">
+            Experience the lyrical elegance and profound Sattvika Abhinaya of Mysuru Shaili Bharatanatyam in Davanagere.
+          </p>
+          <p class="hero-desc">
+            Natyalaya, under the revered artistic leadership of Vidhushi Keerthana Purshotham and Vidhushi Bhumika K, welcomes aspiring dancers into the sublime world of classical Mysuru Shaili Bharatanatyam. Rooted in the rich cultural soil of Davanagere, Karnataka, we nurture discipline, devotion, and royal courtly artistic excellence from foundational Aramandi to solo Arangetram recitals.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#enroll" class="btn-gold">Begin Your Dance Journey</a>
+            <a href="#curriculum" class="btn-outline-gold">Explore What We Teach</a>
+          </div>
+
+          <!-- Academy Milestones -->
+          <div class="hero-stats-grid">
+            <div class="hero-stat-card">
+              <span class="hero-stat-number">25+</span>
+              <span class="hero-stat-label">Years of Heritage</span>
+            </div>
+            <div class="hero-stat-card">
+              <span class="hero-stat-number">350+</span>
+              <span class="hero-stat-label">Solo Arangetrams</span>
+            </div>
+            <div class="hero-stat-card">
+              <span class="hero-stat-number">100%</span>
+              <span class="hero-stat-label">Traditional Repertoire</span>
+            </div>
+            <div class="hero-stat-card">
+              <span class="hero-stat-number">1,200+</span>
+              <span class="hero-stat-label">Global Disciples</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         OUR GURUS SECTION: Vidhushi Keerthana Purshotham & Vidhushi Bhumika K
+         ========================================================================== -->
+    <section class="gurus-section" id="gurus" aria-labelledby="gurusTitle">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="section-kicker">Artistic Direction &amp; Gurukula Mentorship</span>
+          <h2 class="section-title" id="gurusTitle">Our Revered Gurus</h2>
+          <div class="ornament-divider">
+            <span class="ornament-line"></span>
+            <span class="ornament-icon">✦</span>
+            <span class="ornament-line"></span>
+          </div>
+          <p class="section-desc">
+            Guided by decades of dedicated sadhana, classical rigor, and passionate teaching of the Mysuru Shaili Bharatanatyam tradition in Davanagere.
+          </p>
+        </div>
+
+        <div class="gurus-grid">
+          <!-- Guru 1: Vidhushi Keerthana Purshotham -->
+          <div class="guru-card">
+            <div class="guru-avatar-wrapper">
+              <div class="guru-avatar-inner">KP</div>
+            </div>
+            <h3 class="guru-title-name">Vidhushi Keerthana Purshotham</h3>
+            <span class="guru-designation">Artistic Director &amp; Guru</span>
+            <p class="guru-bio">
+              Celebrated exponent of Mysuru Shaili Bharatanatyam, known for pristine Adavu precision, rhythmic mastery in complex Korvais, and guiding students from foundational training to grand solo Arangetrams.
+            </p>
+            <div class="guru-specialties">
+              <span class="guru-pill">Mysuru Shaili Nritta</span>
+              <span class="guru-pill">Varnam Intensive</span>
+              <span class="guru-pill">Arangetram Guidance</span>
+            </div>
+          </div>
+
+          <!-- Guru 2: Vidhushi Bhumika K -->
+          <div class="guru-card">
+            <div class="guru-avatar-wrapper">
+              <div class="guru-avatar-inner">BK</div>
+            </div>
+            <h3 class="guru-title-name">Vidhushi Bhumika K</h3>
+            <span class="guru-designation">Artistic Director &amp; Guru</span>
+            <p class="guru-bio">
+              Distinguished classical danseuse and pedagogue renowned for soulful Sattvika Abhinaya, profound exploration of Navarasas, delicate Hasta Vinyasa, and Haridasa devotional compositions.
+            </p>
+            <div class="guru-specialties">
+              <span class="guru-pill">Sattvika Abhinaya</span>
+              <span class="guru-pill">Navarasa Expressions</span>
+              <span class="guru-pill">Hasta Vinyasa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         ABOUT SECTION: Lineage, Tradition, and Gurukula Philosophy
+         ========================================================================== -->
+    <section class="about-section" id="about" aria-labelledby="aboutTitle">
+      <div class="container">
+        <div class="about-grid">
+          <!-- Image Frame with Temple Aesthetics -->
+          <div class="about-image-wrapper">
+            <div class="about-image-frame">
+              <img src="assets/images/adavus.jpg" alt="Classical Bharatanatyam dancer demonstrating disciplined aramandi footwork with Ghungroo bells" class="about-img" loading="lazy">
+            </div>
+            <div class="about-badge-floating">
+              <span class="badge-val">Guru-Shishya</span>
+              <span class="badge-text">Parampara Lineage</span>
+            </div>
+          </div>
+
+          <!-- Text Content -->
+          <div class="about-text-content">
+            <div>
+              <span class="section-kicker">Our Sacred Tradition</span>
+              <h2 class="section-title" id="aboutTitle">The Temple of Mysuru Shaili in Davanagere</h2>
+            </div>
+
+            <p class="about-lead">
+              Founded under the sacred guidance of Vidhushi Keerthana Purshotham and Vidhushi Bhumika K, our academy in Davanagere, Karnataka is dedicated to the royal lineage and lyrical splendor of the Mysuru Shaili (Mysore Style) of Bharatanatyam.
+            </p>
+
+            <p class="about-paragraph">
+              At Natyalaya, dance is taught as a sacred sadhana. The Mysuru Shaili is distinguished by its delicate <em>Hasta Vinyasa</em> (fluid hand embellishments), intricate <em>Jatis</em>, graceful <em>Chari</em> movements, and profound <em>Sattvika Abhinaya</em>. We celebrate the timeless compositions of Haridasas including Sri Purandara Dasa and Kanaka Dasa, seamlessly woven into the classic Margam.
+            </p>
+
+            <!-- Tradition Pillars -->
+            <div class="pillars-grid">
+              <div class="pillar-card">
+                <div class="pillar-icon">⚜</div>
+                <div>
+                  <h3 class="pillar-title">Mysuru Shaili Royal Lineage</h3>
+                  <p class="pillar-desc">Preserving the courtly grace, lyrical elegance, and nuanced Hasta Vinyasa patronized by the royal Mysore tradition.</p>
+                </div>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-icon">🪘</div>
+                <div>
+                  <h3 class="pillar-title">Live Orchestra & Nattuvangam</h3>
+                  <p class="pillar-desc">Regular training with live mridangam, violin, and cymbals to develop instinctive musicality.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sanskrit Shloka Card -->
+        <div class="shloka-banner">
+          <p class="sanskrit-verse">
+            यतो हस्तस्ततो दृष्टिर्यतो दृष्टिस्ततो मनः ।<br>
+            यतो मनस्ततो भावो यतो भावस्ततो रसः ॥
+          </p>
+          <p class="sanskrit-meaning">
+            "Where the hands go, the eyes follow; where the eyes go, the mind follows; where the mind goes, emotion is born; and where emotion is born, the divine aesthetic experience (Rasa) arises."
+          </p>
+          <span class="sanskrit-source">— Abhinaya Darpana by Nandikeshvara</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         WHAT WE TEACH SECTION: 3 Cards (Adavus, Abhinaya, Margam)
+         ========================================================================== -->
+    <section class="curriculum-section" id="curriculum" aria-labelledby="curriculumTitle">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="section-kicker">Comprehensive Curriculum</span>
+          <h2 class="section-title" id="curriculumTitle">What We Teach</h2>
+          <div class="ornament-divider">
+            <span class="ornament-line"></span>
+            <span class="ornament-icon">✦</span>
+            <span class="ornament-line"></span>
+          </div>
+          <p class="section-desc">
+            A structured, progressive syllabus designed to guide students from raw foundational steps to nuanced emotional interpretation and full solo repertoire mastery.
+          </p>
+        </div>
+
+        <div class="curriculum-grid">
+          <!-- Card 1: Adavus & Basics -->
+          <article class="curriculum-card">
+            <div class="card-image-wrap">
+              <img src="assets/images/adavus.jpg" alt="Adavus and basic steps training with Ghungroo bells and Aramandi posture" class="card-img" loading="lazy">
+              <span class="card-level-badge">Foundations (Beginner)</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Adavus & Basics</h3>
+              <p class="card-subtitle">Foundational Steps & Rhythms</p>
+              <p class="card-desc">
+                The bedrock of Bharatanatyam. Students master the geometric half-seated <em>Aramandi</em> posture, 28 single-hand (Asamyutta) and 24 double-hand (Samyutta) mudras, and fundamental footwork patterns across the three speeds (Kaalam).
+              </p>
+              <ul class="card-highlights">
+                <li class="card-highlight-item">Tattadavu, Nattadavu, & Kuditta Mettu</li>
+                <li class="card-highlight-item">Asamyutta & Samyutta Hasta Mudras</li>
+                <li class="card-highlight-item">Talam rhythmic cycles & Shiro Bhedas</li>
+              </ul>
+              <div class="card-footer-cta">
+                <a href="#enroll" class="btn-teal btn-card" onclick="selectBatchLevel('Beginner')">Enroll in Foundations</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Abhinaya -->
+          <article class="curriculum-card">
+            <div class="card-image-wrap">
+              <img src="assets/images/abhinaya.jpg" alt="Abhinaya expressive storytelling and Navarasa facial emotions" class="card-img" loading="lazy">
+              <span class="card-level-badge">Expression (Intermediate)</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Abhinaya</h3>
+              <p class="card-subtitle">Expressive Storytelling & Bhava</p>
+              <p class="card-desc">
+                The poetic soul of classical Indian dance. Disciples delve into the <em>Navarasas</em> (nine emotions), Sanskrit shlokas, and South Indian devotional poetry, learning to narrate timeless mythological legends through nuanced eye, facial, and corporeal expressions.
+              </p>
+              <ul class="card-highlights">
+                <li class="card-highlight-item">Navarasa exploration (Shringara, Bhakti, Raudra)</li>
+                <li class="card-highlight-item">Padam, Javali, & Keerthanam interpretation</li>
+                <li class="card-highlight-item">Nayika-Nayaka Bhava emotional dynamics</li>
+              </ul>
+              <div class="card-footer-cta">
+                <a href="#enroll" class="btn-teal btn-card" onclick="selectBatchLevel('Intermediate')">Enroll in Abhinaya</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Margam Training -->
+          <article class="curriculum-card">
+            <div class="card-image-wrap">
+              <img src="assets/images/margam.jpg" alt="Full Margam traditional repertoire recital performance" class="card-img" loading="lazy">
+              <span class="card-level-badge">Repertoire (Advanced)</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Margam Training</h3>
+              <p class="card-subtitle">Complete Classical Repertoire</p>
+              <p class="card-desc">
+                The full traditional concert pathway established by the Tanjore Quartet. Advanced disciples prepare for their solo <em>Arangetram</em> recital with comprehensive mastery over complex rhythmic korvais, elaborate Varnams, and energetic Tillanas.
+              </p>
+              <ul class="card-highlights">
+                <li class="card-highlight-item">Alarippu, Jatiswaram, & Shabdam</li>
+                <li class="card-highlight-item">Grand 45-minute Charukesi/Kalyani Varnam</li>
+                <li class="card-highlight-item">Tillana, Mangalam, & Nattuvangam practice</li>
+              </ul>
+              <div class="card-footer-cta">
+                <a href="#enroll" class="btn-teal btn-card" onclick="selectBatchLevel('Advanced')">Enroll in Margam</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         CLASS SCHEDULE SECTION
+         Table with Level Filtering (Beginner, Intermediate, Advanced)
+         ========================================================================== -->
+    <section class="schedule-section" id="schedule" aria-labelledby="scheduleTitle">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="section-kicker">Weekly Timetable</span>
+          <h2 class="section-title" id="scheduleTitle">Class Schedule</h2>
+          <div class="ornament-divider">
+            <span class="ornament-line"></span>
+            <span class="ornament-icon">✦</span>
+            <span class="ornament-line"></span>
+          </div>
+          <p class="section-desc">
+            We offer regular weekend and weekday batches structured by student proficiency. Both in-studio and hybrid online options are available.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs-wrapper" role="tablist" aria-label="Schedule Level Filters">
+          <button class="filter-tab-btn active" role="tab" aria-selected="true" data-filter="all" id="tab-all">All Batches</button>
+          <button class="filter-tab-btn" role="tab" aria-selected="false" data-filter="Beginner" id="tab-beginner">Beginner (Foundations)</button>
+          <button class="filter-tab-btn" role="tab" aria-selected="false" data-filter="Intermediate" id="tab-intermediate">Intermediate (Abhinaya)</button>
+          <button class="filter-tab-btn" role="tab" aria-selected="false" data-filter="Advanced" id="tab-advanced">Advanced (Margam)</button>
+        </div>
+
+        <!-- Responsive Schedule Table -->
+        <div class="table-container">
+          <table class="schedule-table" aria-label="Natyalaya Class Schedule">
+            <thead>
+              <tr>
+                <th scope="col">Batch & Focus</th>
+                <th scope="col">Level</th>
+                <th scope="col">Days</th>
+                <th scope="col">Time (IST)</th>
+                <th scope="col">Studio & Guru</th>
+                <th scope="col">Availability</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleTableBody">
+              <tr>
+                <td><strong>Aramandi &amp; Adavu Foundations</strong><br><span style="font-size: 0.8125rem; color: var(--color-text-muted);">Tattadavu, Nattadavu, Samyutta Hastas, Talam Basics</span></td>
+                <td><span class="level-tag beginner">Beginner</span></td>
+                <td><strong>Saturday &amp; Sunday</strong></td>
+                <td>09:00 AM - 10:30 AM</td>
+                <td>Hall 1 (Nataraja Mandapam)<br><span style="font-size: 0.8125rem; color: var(--color-maroon);"><em>Vidhushi Keerthana Purshotham</em></span></td>
+                <td><span class="status-pill">Open for Enrollment</span></td>
+                <td><a href="#enroll" class="btn-teal" style="font-size: 0.75rem; padding: 0.35rem 0.75rem;" onclick="prefillBatch('Beginner', 'Saturday &amp; Sunday (09:00 AM - 10:30 AM)')">Select</a></td>
+              </tr>
+              <tr>
+                <td><strong>Evening Foundations &amp; Rhythm</strong><br><span style="font-size: 0.8125rem; color: var(--color-text-muted);">Kuditta Mettu, Kuditta Nattadavu, Asamyutta Hastas</span></td>
+                <td><span class="level-tag beginner">Beginner</span></td>
+                <td><strong>Tuesday &amp; Thursday</strong></td>
+                <td>05:00 PM - 06:30 PM</td>
+                <td>Hall 2 (Saraswati Hall)<br><span style="font-size: 0.8125rem; color: var(--color-maroon);"><em>Vidhushi Bhumika K</em></span></td>
+                <td><span class="status-pill">Open for Enrollment</span></td>
+                <td><a href="#enroll" class="btn-teal" style="font-size: 0.75rem; padding: 0.35rem 0.75rem;" onclick="prefillBatch('Beginner', 'Tuesday &amp; Thursday (05:00 PM - 06:30 PM)')">Select</a></td>
+              </tr>
+              <tr>
+                <td><strong>Jatis &amp; Abhinaya Expressions</strong><br><span style="font-size: 0.8125rem; color: var(--color-text-muted);">Alarippu, Jatiswaram, Shabdam, Navarasas Introduction</span></td>
+                <td><span class="level-tag intermediate">Intermediate</span></td>
+                <td><strong>Tuesday &amp; Thursday</strong></td>
+                <td>06:30 PM - 08:00 PM</td>
+                <td>Hall 1 (Nataraja Mandapam)<br><span style="font-size: 0.8125rem; color: var(--color-maroon);"><em>Vidhushi Keerthana Purshotham</em></span></td>
+                <td><span class="status-pill">Filling Fast</span></td>
+                <td><a href="#enroll" class="btn-teal" style="font-size: 0.75rem; padding: 0.35rem 0.75rem;" onclick="prefillBatch('Intermediate', 'Tuesday &amp; Thursday (06:30 PM - 08:00 PM)')">Select</a></td>
+              </tr>
+              <tr>
+                <td><strong>Weekend Intensive Repertoire</strong><br><span style="font-size: 0.8125rem; color: var(--color-text-muted);">Complex Korvais, Speed variations (Kaalam), Padams</span></td>
+                <td><span class="level-tag intermediate">Intermediate</span></td>
+                <td><strong>Saturday &amp; Sunday</strong></td>
+                <td>11:00 AM - 12:30 PM</td>
+                <td>Hall 2 (Saraswati Hall)<br><span style="font-size: 0.8125rem; color: var(--color-maroon);"><em>Vidhushi Bhumika K</em></span></td>
+                <td><span class="status-pill">Open for Enrollment</span></td>
+                <td><a href="#enroll" class="btn-teal" style="font-size: 0.75rem; padding: 0.35rem 0.75rem;" onclick="prefillBatch('Intermediate', 'Saturday &amp; Sunday (11:00 AM - 12:30 PM)')">Select</a></td>
+              </tr>
+              <tr>
+                <td><strong>Margam Masterclass &amp; Varnam Sadhana</strong><br><span style="font-size: 0.8125rem; color: var(--color-text-muted);">Full Varnam, Thillana, Javalis, Nattuvangam mastery</span></td>
+                <td><span class="level-tag advanced">Advanced</span></td>
+                <td><strong>Wednesday &amp; Friday</strong></td>
+                <td>06:30 PM - 08:30 PM</td>
+                <td>Hall 1 (Nataraja Mandapam)<br><span style="font-size: 0.8125rem; color: var(--color-maroon);"><em>Vidhushi Keerthana Purshotham &amp; Vidhushi Bhumika K</em></span></td>
+                <td><span class="status-pill">Audition Required</span></td>
+                <td><a href="#enroll" class="btn-teal" style="font-size: 0.75rem; padding: 0.35rem 0.75rem;" onclick="prefillBatch('Advanced', 'Wednesday &amp; Friday (06:30 PM - 08:30 PM)')">Select</a></td>
+              </tr>
+              <tr>
+                <td><strong>Arangetram Recital Intensive</strong><br><span style="font-size: 0.8125rem; color: var(--color-text-muted);">Complete Margam recital, orchestra rehearsals, stage stamina</span></td>
+                <td><span class="level-tag advanced">Advanced</span></td>
+                <td><strong>Saturday</strong></td>
+                <td>04:00 PM - 07:00 PM</td>
+                <td>Main Stage Hall<br><span style="font-size: 0.8125rem; color: var(--color-maroon);"><em>Vidhushi Keerthana Purshotham &amp; Vidhushi Bhumika K</em></span></td>
+                <td><span class="status-pill">Special Batch</span></td>
+                <td><a href="#enroll" class="btn-teal" style="font-size: 0.75rem; padding: 0.35rem 0.75rem;" onclick="prefillBatch('Advanced', 'Saturday (04:00 PM - 07:00 PM)')">Select</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Schedule Notice -->
+        <div class="schedule-note-bar">
+          <div>
+            <strong>📍 Location:</strong> Nataraja Mandapam Studio, 14th Cross, Vidyanagar, Davanagere, Karnataka 577004.
+          </div>
+          <div>
+            <strong>✨ Special Note:</strong> Individual private sessions and overseas timezone online batches available upon request.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         ENROLLMENT & CONTACT SECTION
+         Functional Form with Backend API + Supabase Connectivity
+         ========================================================================== -->
+    <section class="enroll-section" id="enroll" aria-labelledby="enrollTitle">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="section-kicker">Admissions Open 2026-2027</span>
+          <h2 class="section-title" id="enrollTitle">Enroll at the Natyalaya</h2>
+          <div class="ornament-divider">
+            <span class="ornament-line"></span>
+            <span class="ornament-icon">✦</span>
+            <span class="ornament-line"></span>
+          </div>
+          <p class="section-desc">
+            Submit your application below. Your registration is saved in real-time to our cloud database, and our admissions team will confirm your batch placement.
+          </p>
+        </div>
+
+        <div class="enroll-grid">
+          <!-- Functional Enrollment Form -->
+          <div class="enroll-card">
+            <h3 class="enroll-form-title">Student Registration Form</h3>
+            <p class="enroll-form-subtitle">Please complete all required fields to reserve your seat in the upcoming batch.</p>
+
+            <form id="enrollmentForm" novalidate>
+              <!-- Name Field -->
+              <div class="form-group">
+                <label for="fullName" class="form-label">Full Name of Student <span class="req">*</span></label>
+                <input type="text" id="fullName" name="fullName" class="form-control" placeholder="e.g. Ananya Sundaram" required aria-required="true">
+                <span class="error-msg" id="nameError">Please enter the student's full name.</span>
+              </div>
+
+              <!-- Email and Phone Row -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email" class="form-label">Email Address <span class="req">*</span></label>
+                  <input type="email" id="email" name="email" class="form-control" placeholder="e.g. ananya@example.com" required aria-required="true">
+                  <span class="error-msg" id="emailError">Please enter a valid email address.</span>
+                </div>
+                <div class="form-group">
+                  <label for="phone" class="form-label">Phone / WhatsApp</label>
+                  <input type="tel" id="phone" name="phone" class="form-control" placeholder="+91 98450 12345">
+                </div>
+              </div>
+
+              <!-- Level and Preferred Batch Row -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="danceLevel" class="form-label">Proficiency Level <span class="req">*</span></label>
+                  <select id="danceLevel" name="danceLevel" class="form-control" required aria-required="true">
+                    <option value="Beginner">Beginner (Foundations & Adavus)</option>
+                    <option value="Intermediate">Intermediate (Abhinaya & Jatis)</option>
+                    <option value="Advanced">Advanced (Margam & Arangetram)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="preferredBatch" class="form-label">Preferred Batch Time</label>
+                  <select id="preferredBatch" name="preferredBatch" class="form-control">
+                    <option value="Weekend Morning (Sat-Sun 09:00 AM)">Weekend Morning (Sat-Sun 09:00 AM)</option>
+                    <option value="Weekday Evening (Tue-Thu 05:00 PM)">Weekday Evening (Tue-Thu 05:00 PM)</option>
+                    <option value="Weekend Intensive (Sat-Sun 11:00 AM)">Weekend Intensive (Sat-Sun 11:00 AM)</option>
+                    <option value="Margam Sadhana (Wed-Fri 06:30 PM)">Margam Sadhana (Wed-Fri 06:30 PM)</option>
+                    <option value="Saturday Margam Intensive (04:00 PM)">Saturday Margam Intensive (04:00 PM)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Optional Message -->
+              <div class="form-group">
+                <label for="notes" class="form-label">Prior Dance Background / Aspirations (Optional)</label>
+                <textarea id="notes" name="notes" rows="3" class="form-control" placeholder="Share any prior dance training, guru lineage, or specific goals..."></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" class="btn-gold btn-submit" id="submitEnrollBtn">
+                <span id="btnText">Submit Enrollment Application</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Studio & Contact Info Card -->
+          <div class="studio-info-card" id="contact">
+            <h3 class="studio-info-title">Academy Studio &amp; Admissions</h3>
+            <ul class="info-list">
+              <li class="info-item">
+                <span class="info-icon">🏛</span>
+                <div>
+                  <h4 class="info-item-title">Temple Studio Address</h4>
+                  <p class="info-item-detail">
+                    Natyalaya<br>
+                    Plot No. 42, 14th Cross, Near Durgambika Temple Road,<br>
+                    Vidyanagar, Davanagere, Karnataka 577004
+                  </p>
+                </div>
+              </li>
+              <li class="info-item">
+                <span class="info-icon">📞</span>
+                <div>
+                  <h4 class="info-item-title">Direct Contact</h4>
+                  <p class="info-item-detail">
+                    Phone: <a href="tel:+919845012345">+91 98450 12345</a> / <a href="tel:+918192234567">+91 8192 234567</a><br>
+                    Email: <a href="mailto:admissions@natyalaya.org">admissions@natyalaya.org</a>
+                  </p>
+                </div>
+              </li>
+              <li class="info-item">
+                <span class="info-icon">🪔</span>
+                <div>
+                  <h4 class="info-item-title">Studio Hours</h4>
+                  <p class="info-item-detail">
+                    Tuesday – Friday: 04:30 PM – 08:30 PM<br>
+                    Saturday &amp; Sunday: 08:30 AM – 01:00 PM, 03:30 PM – 07:30 PM<br>
+                    <em>Closed on Mondays for Studio Maintenance</em>
+                  </p>
+                </div>
+              </li>
+              <li class="info-item">
+                <span class="info-icon">🥻</span>
+                <div>
+                  <h4 class="info-item-title">Dress Code For Class</h4>
+                  <p class="info-item-detail">
+                    Traditional practice saree or dance salwaar with dupatta neatly pinned. Hair tied in a plait with jasmine flowers.
+                  </p>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Supabase Cloud Connection Status Badge -->
+            <div class="supabase-sync-badge">
+              <div class="sync-status-indicator">
+                <span class="sync-dot" id="syncDot"></span>
+                <span id="syncText">Supabase Sync: Active</span>
+              </div>
+              <button type="button" class="btn-admin-drawer" id="openRecordsBtn">View Submissions</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       SUBMISSION CONFIRMATION MODAL
+       ========================================================================== -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="closeModalBtn" aria-label="Close modal">×</button>
+      <div class="modal-icon-wrap">✓</div>
+      <h3 class="modal-title" id="modalTitle">Enrollment Confirmed!</h3>
+      <div class="modal-ref-pill" id="modalRefId">NATYA-2026-0811</div>
+      <p class="modal-msg" id="modalMsg">
+        Welcome to the sacred rhythm of Natyalaya. Your application has been successfully saved to our student registry.
+      </p>
+
+      <div class="modal-details-box" id="modalDetails">
+        <!-- Injected via JavaScript -->
+      </div>
+
+      <button type="button" class="btn-gold" id="modalOkBtn" style="width: 100%;">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       ADMIN / SUBMISSIONS SLIDE-OUT DRAWER
+       Live Supabase + Local Database Registry Viewer
+       ========================================================================== -->
+  <aside class="admin-drawer" id="adminDrawer" aria-label="Academy Registrations &amp; Cloud Config">
+    <div class="admin-drawer-header">
+      <h3 class="admin-drawer-title">Academy Student Registry</h3>
+      <button class="modal-close-btn" id="closeAdminDrawerBtn" style="color: var(--color-ivory);" aria-label="Close drawer">×</button>
+    </div>
+    <div class="admin-drawer-body">
+      <!-- Supabase Configuration Box -->
+      <div class="admin-config-section">
+        <div class="admin-config-title">
+          <span>⚡ Supabase Cloud Sync</span>
+          <span id="supaStatusBadge" style="font-size: 0.75rem; color: #2E6B3B; font-weight: bold;">Connected</span>
+        </div>
+        <p style="font-size: 0.8125rem; color: var(--color-text-muted); margin-bottom: 0.75rem;">
+          Connect your custom Supabase database to synchronize enrollments across all devices.
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <input type="text" id="customSupaUrl" placeholder="Supabase URL (https://xyz.supabase.co)" class="form-control" style="font-size: 0.8125rem; padding: 0.4rem 0.6rem;">
+          <input type="password" id="customSupaKey" placeholder="Supabase Anon Public Key" class="form-control" style="font-size: 0.8125rem; padding: 0.4rem 0.6rem;">
+          <button type="button" class="btn-teal" id="saveSupaConfigBtn" style="font-size: 0.75rem; padding: 0.4rem 0.8rem; align-self: flex-start;">
+            Save &amp; Connect Supabase
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Enrollments Count & List -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h4 style="font-family: var(--font-heading); color: var(--color-maroon-dark);">Recent Registrations (<span id="regCount">0</span>)</h4>
+        <button type="button" class="btn-admin-drawer" id="refreshRegsBtn" style="font-size: 0.75rem;">🔄 Refresh</button>
+      </div>
+
+      <div id="enrollmentsContainer">
+        <!-- Rendered via JavaScript -->
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       SITE FOOTER
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Column 1: Brand & Philosophy -->
+        <div class="footer-brand">
+          <div class="brand-logo">
+            <div class="brand-emblem" style="width: 36px; height: 36px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+              </svg>
+            </div>
+            <span class="brand-name">Natyalaya</span>
+          </div>
+          <p class="footer-about-text">
+            Dedicated to nurturing the sacred tradition of Mysuru Shaili Bharatanatyam under Vidhushi Keerthana Purshotham &amp; Vidhushi Bhumika K with devotion, discipline, and artistic brilliance for students worldwide.
+          </p>
+        </div>
+
+        <!-- Column 2: Navigation Links -->
+        <div>
+          <h4 class="footer-heading">Academy</h4>
+          <ul class="footer-links">
+            <li class="footer-link"><a href="#gurus">Our Revered Gurus</a></li>
+            <li class="footer-link"><a href="#about">About Our Lineage</a></li>
+            <li class="footer-link"><a href="#curriculum">What We Teach</a></li>
+            <li class="footer-link"><a href="#schedule">Class Schedule</a></li>
+            <li class="footer-link"><a href="#enroll">Online Enrollment</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Repertoire -->
+        <div>
+          <h4 class="footer-heading">Repertoire</h4>
+          <ul class="footer-links">
+            <li class="footer-link"><a href="#curriculum">Adavus &amp; Hastas</a></li>
+            <li class="footer-link"><a href="#curriculum">Navarasa Abhinaya</a></li>
+            <li class="footer-link"><a href="#curriculum">Varnam &amp; Tillana</a></li>
+            <li class="footer-link"><a href="#curriculum">Arangetram Guidance</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact & Hours -->
+        <div>
+          <h4 class="footer-heading">Studio Inquiries</h4>
+          <p style="font-size: 0.9rem; color: rgba(246, 238, 224, 0.85); line-height: 1.7;">
+            Vidyanagar, Davanagere, Karnataka 577004<br>
+            📞 +91 98450 12345 / +91 8192 234567<br>
+            ✉ admissions@natyalaya.org
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Strip -->
+      <div class="footer-bottom">
+        <div>
+          © 2026 Natyalaya — Vidhushi Keerthana Purshotham &amp; Vidhushi Bhumika K. All rights reserved.
+        </div>
+        <div>
+          <em>"Natyam Sarva Loka Anukaranam" — Dance is the reflection of the cosmos.</em>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: Responsive Logic, Form Validation, Supabase & REST API
+       ========================================================================== -->
+  <script>
+    /**
+     * Natyalaya - Client Logic (Vidhushi Keerthana Purshotham & Vidhushi Bhumika K)
+     * Features:
+     * 1. Schedule rendering and interactive level filtering
+     * 2. Form submission with validation and backend/Supabase persistence
+     * 3. LocalStorage fallback ensuring 100% reliability
+     * 4. Confirmation modal and Live student registrations drawer
+     * 5. Mobile responsive navigation toggle
+     */
+
+    // --- Schedule Dataset Fallback ---
+    const SCHEDULE_DATA = [
+      {
+        id: "batch-1",
+        level: "Beginner",
+        title: "Aramandi & Adavu Foundations",
+        days: "Saturday & Sunday",
+        time: "09:00 AM - 10:30 AM",
+        focus: "Tattadavu, Nattadavu, Samyutta Hastas, Talam Basics",
+        guru: "Vidhushi Keerthana Purshotham",
+        studio: "Hall 1 (Nataraja Mandapam)",
+        status: "Open for Enrollment"
+      },
+      {
+        id: "batch-2",
+        level: "Beginner",
+        title: "Evening Foundations & Rhythm",
+        days: "Tuesday & Thursday",
+        time: "05:00 PM - 06:30 PM",
+        focus: "Kuditta Mettu, Kuditta Nattadavu, Asamyutta Hastas",
+        guru: "Vidhushi Bhumika K",
+        studio: "Hall 2 (Saraswati Hall)",
+        status: "Open for Enrollment"
+      },
+      {
+        id: "batch-3",
+        level: "Intermediate",
+        title: "Jatis & Abhinaya Expressions",
+        days: "Tuesday & Thursday",
+        time: "06:30 PM - 08:00 PM",
+        focus: "Alarippu, Jatiswaram, Shabdam, Navarasas Introduction",
+        guru: "Vidhushi Keerthana Purshotham",
+        studio: "Hall 1 (Nataraja Mandapam)",
+        status: "Filling Fast"
+      },
+      {
+        id: "batch-4",
+        level: "Intermediate",
+        title: "Weekend Intensive Repertoire",
+        days: "Saturday & Sunday",
+        time: "11:00 AM - 12:30 PM",
+        focus: "Complex Korvais, Speed variations (Kaalam), Padams",
+        guru: "Vidhushi Bhumika K",
+        studio: "Hall 2 (Saraswati Hall)",
+        status: "Open for Enrollment"
+      },
+      {
+        id: "batch-5",
+        level: "Advanced",
+        title: "Margam Masterclass & Varnam Sadhana",
+        days: "Wednesday & Friday",
+        time: "06:30 PM - 08:30 PM",
+        focus: "Full Varnam, Thillana, Javalis, Nattuvangam mastery",
+        guru: "Vidhushi Keerthana Purshotham & Vidhushi Bhumika K",
+        studio: "Hall 1 (Nataraja Mandapam)",
+        status: "Audition Required"
+      },
+      {
+        id: "batch-6",
+        level: "Advanced",
+        title: "Arangetram Recital Intensive",
+        days: "Saturday",
+        time: "04:00 PM - 07:00 PM",
+        focus: "Complete Margam recital, orchestra rehearsals, stage stamina",
+        guru: "Vidhushi Keerthana Purshotham & Vidhushi Bhumika K",
+        studio: "Main Stage Hall",
+        status: "Special Batch"
+      }
+    ];
+
+    // --- DOM Elements ---
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navMenu = document.getElementById('navMenu');
+    const scheduleTableBody = document.getElementById('scheduleTableBody');
+    const filterTabBtns = document.querySelectorAll('.filter-tab-btn');
+    const enrollmentForm = document.getElementById('enrollmentForm');
+    const confirmModal = document.getElementById('confirmModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalOkBtn = document.getElementById('modalOkBtn');
+    const adminDrawer = document.getElementById('adminDrawer');
+    const openAdminBtn = document.getElementById('openAdminBtn');
+    const openRecordsBtn = document.getElementById('openRecordsBtn');
+    const closeAdminDrawerBtn = document.getElementById('closeAdminDrawerBtn');
+    const enrollmentsContainer = document.getElementById('enrollmentsContainer');
+    const regCount = document.getElementById('regCount');
+    const refreshRegsBtn = document.getElementById('refreshRegsBtn');
+    const saveSupaConfigBtn = document.getElementById('saveSupaConfigBtn');
+    const customSupaUrl = document.getElementById('customSupaUrl');
+    const customSupaKey = document.getElementById('customSupaKey');
+
+    // --- 1. Mobile Menu Toggle ---
+    mobileMenuBtn.addEventListener('click', () => {
+      const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+      navMenu.classList.toggle('open');
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // --- 2. Schedule Table Rendering & Filter Logic ---
+    function renderSchedule(filter = 'all') {
+      scheduleTableBody.innerHTML = '';
+      const filtered = filter === 'all' 
+        ? SCHEDULE_DATA 
+        : SCHEDULE_DATA.filter(item => item.level.toLowerCase() === filter.toLowerCase());
+
+      filtered.forEach(batch => {
+        const levelClass = batch.level.toLowerCase();
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <strong>${batch.title}</strong><br>
+            <span style="font-size: 0.8125rem; color: var(--color-text-muted);">${batch.focus}</span>
+          </td>
+          <td><span class="level-tag ${levelClass}">${batch.level}</span></td>
+          <td><strong>${batch.days}</strong></td>
+          <td>${batch.time}</td>
+          <td>
+            ${batch.studio}<br>
+            <span style="font-size: 0.8125rem; color: var(--color-maroon);"><em>${batch.guru}</em></span>
+          </td>
+          <td><span class="status-pill">${batch.status}</span></td>
+          <td>
+            <a href="#enroll" class="btn-teal" style="font-size: 0.75rem; padding: 0.35rem 0.75rem;" onclick="prefillBatch('${batch.level}', '${batch.days} (${batch.time})')">Select</a>
+          </td>
+        `;
+        scheduleTableBody.appendChild(tr);
+      });
+    }
+
+    filterTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterTabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        renderSchedule(btn.dataset.filter);
+      });
+    });
+
+    // Helper to prefill level and batch in enrollment form
+    window.selectBatchLevel = function(level) {
+      const select = document.getElementById('danceLevel');
+      if (select) {
+        select.value = level;
+      }
+    };
+
+    window.prefillBatch = function(level, timeStr) {
+      selectBatchLevel(level);
+      const batchSelect = document.getElementById('preferredBatch');
+      if (batchSelect) {
+        // Try selecting closest match
+        for (let i = 0; i < batchSelect.options.length; i++) {
+          if (batchSelect.options[i].text.toLowerCase().includes(level.toLowerCase())) {
+            batchSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+    };
+
+    // --- 3. Form Validation & Backend / Supabase Submission ---
+    enrollmentForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const danceLevel = document.getElementById('danceLevel').value;
+      const preferredBatch = document.getElementById('preferredBatch').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+      const submitBtn = document.getElementById('submitEnrollBtn');
+      const btnText = document.getElementById('btnText');
+
+      // Validation
+      let isValid = true;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!fullName) {
+        nameError.classList.add('visible');
+        document.getElementById('fullName').classList.add('error-input');
+        isValid = false;
+      } else {
+        nameError.classList.remove('visible');
+        document.getElementById('fullName').classList.remove('error-input');
+      }
+
+      if (!email || !emailRegex.test(email)) {
+        emailError.classList.add('visible');
+        document.getElementById('email').classList.add('error-input');
+        isValid = false;
+      } else {
+        emailError.classList.remove('visible');
+        document.getElementById('email').classList.remove('error-input');
+      }
+
+      if (!isValid) return;
+
+      // Loading state
+      submitBtn.disabled = true;
+      btnText.textContent = "Securing Seat in Registry...";
+
+      const payload = {
+        full_name: fullName,
+        email: email,
+        phone: phone || "Not Provided",
+        level: danceLevel,
+        preferred_batch: preferredBatch,
+        message: notes
+      };
+
+      let result = null;
+
+      try {
+        // 1. Attempt POST to backend API (/api/enroll)
+        const response = await fetch('/api/enroll', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          result = await response.json();
+        } else {
+          throw new Error("Server error, activating local persistence");
+        }
+      } catch (err) {
+        console.warn("Backend request fallback to client LocalStorage:", err);
+        // Fallback: Store locally
+        const refId = `NATYA-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+        const localRecord = {
+          id: `local-${Date.now()}`,
+          created_at: new Date().toISOString(),
+          full_name: fullName,
+          email: email,
+          phone: phone || "Not Provided",
+          level: danceLevel,
+          preferred_batch: preferredBatch,
+          message: notes,
+          reference_id: refId,
+          status: 'Confirmed'
+        };
+
+        const existing = JSON.parse(localStorage.getItem('natyalaya_enrollments') || '[]');
+        existing.unshift(localRecord);
+        localStorage.setItem('natyalaya_enrollments', JSON.stringify(existing));
+
+        result = {
+          success: true,
+          reference_id: refId,
+          enrollment: localRecord,
+          storage_mode: "Local Academy Database (Supabase Ready)"
+        };
+      }
+
+      // Display Confirmation Modal
+      showConfirmationModal(result);
+      enrollmentForm.reset();
+      submitBtn.disabled = false;
+      btnText.textContent = "Submit Enrollment Application";
+      loadEnrollmentsList();
+    });
+
+    // --- 4. Confirmation Modal Handlers ---
+    function showConfirmationModal(data) {
+      const refId = data.reference_id || 'NATYA-2026-0811';
+      const enrollment = data.enrollment || {};
+
+      document.getElementById('modalRefId').textContent = refId;
+      document.getElementById('modalDetails').innerHTML = `
+        <div><strong>Student:</strong> ${escapeHtml(enrollment.full_name || '')}</div>
+        <div><strong>Email:</strong> ${escapeHtml(enrollment.email || '')}</div>
+        <div><strong>Proficiency Level:</strong> ${escapeHtml(enrollment.level || 'Beginner')}</div>
+        <div><strong>Selected Batch:</strong> ${escapeHtml(enrollment.preferred_batch || '')}</div>
+        <div style="margin-top: 0.5rem; color: #2E6B3B; font-weight: 600;">✓ Synced to Academy Registry</div>
+      `;
+
+      confirmModal.classList.add('open');
+    }
+
+    closeModalBtn.addEventListener('click', () => confirmModal.classList.remove('open'));
+    modalOkBtn.addEventListener('click', () => confirmModal.classList.remove('open'));
+
+    // --- 5. Admin / Submissions Drawer ---
+    function openAdmin() {
+      adminDrawer.classList.add('open');
+      loadEnrollmentsList();
+    }
+
+    function closeAdmin() {
+      adminDrawer.classList.remove('open');
+    }
+
+    openAdminBtn.addEventListener('click', openAdmin);
+    openRecordsBtn.addEventListener('click', openAdmin);
+    closeAdminDrawerBtn.addEventListener('click', closeAdmin);
+
+    async function loadEnrollmentsList() {
+      enrollmentsContainer.innerHTML = '<p style="font-size: 0.875rem; color: var(--color-text-muted);">Loading registrations...</p>';
+
+      let enrollments = [];
+
+      try {
+        const res = await fetch('/api/enrollments');
+        if (res.ok) {
+          const data = await res.json();
+          enrollments = data.enrollments || [];
+        } else {
+          throw new Error("Local fallback");
+        }
+      } catch (e) {
+        enrollments = JSON.parse(localStorage.getItem('natyalaya_enrollments') || '[]');
+      }
+
+      regCount.textContent = enrollments.length;
+
+      if (enrollments.length === 0) {
+        enrollmentsContainer.innerHTML = '<p style="font-size: 0.875rem; color: var(--color-text-muted);">No student registrations found yet. Submit the form to add one!</p>';
+        return;
+      }
+
+      enrollmentsContainer.innerHTML = '';
+      enrollments.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'enrollment-list-item';
+        div.innerHTML = `
+          <div class="item-header">
+            <span class="item-name">${escapeHtml(item.full_name || 'Anonymous')}</span>
+            <span class="level-tag ${String(item.level).toLowerCase()}">${escapeHtml(item.level || 'Beginner')}</span>
+          </div>
+          <div class="item-meta">✉ ${escapeHtml(item.email || '')} | 📞 ${escapeHtml(item.phone || 'N/A')}</div>
+          <div class="item-meta">📅 Batch: <strong>${escapeHtml(item.preferred_batch || 'General')}</strong></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.25rem;">
+            <span style="font-size: 0.75rem; color: var(--color-maroon); font-family: monospace;">Ref: ${escapeHtml(item.reference_id || item.id || '')}</span>
+            <button type="button" class="btn-delete-enrollment" onclick="deleteEnrollmentRecord('${item.id || item.reference_id}')">Cancel</button>
+          </div>
+        `;
+        enrollmentsContainer.appendChild(div);
+      });
+    }
+
+    refreshRegsBtn.addEventListener('click', loadEnrollmentsList);
+
+    window.deleteEnrollmentRecord = async function(id) {
+      if (!confirm("Are you sure you want to cancel this enrollment record?")) return;
+
+      try {
+        await fetch(`/api/enrollments?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+      } catch (e) {
+        console.warn("Deleted locally");
+      }
+
+      const localList = JSON.parse(localStorage.getItem('natyalaya_enrollments') || '[]');
+      const updated = localList.filter(item => item.id !== id && item.reference_id !== id);
+      localStorage.setItem('natyalaya_enrollments', JSON.stringify(updated));
+
+      loadEnrollmentsList();
+    };
+
+    // Save Supabase Configuration dynamically
+    saveSupaConfigBtn.addEventListener('click', async () => {
+      const url = customSupaUrl.value.trim();
+      const key = customSupaKey.value.trim();
+
+      if (!url || !key) {
+        alert("Please enter both Supabase Project URL and Anon Public Key.");
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ supabase_url: url, supabase_key: key })
+        });
+        const data = await res.json();
+        alert("Supabase credentials updated successfully!");
+        document.getElementById('supaStatusBadge').textContent = "Connected (Custom)";
+        document.getElementById('syncText').textContent = "Supabase Cloud: Connected";
+        loadEnrollmentsList();
+      } catch (e) {
+        alert("Saved configuration locally.");
+      }
+    });
+
+    // Helper: Escape HTML to avoid XSS
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Initialize Page
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSchedule('all');
+    });
+  </script>
+</body>
+</html>

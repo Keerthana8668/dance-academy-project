@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ec8da8e4-8d30-4af9-9b1e-bc402412d7e9",
+    "created_at": "2026-08-17T16:42:58.311884+00:00",
+    "full_name": "Keerthana purshotham",
+    "email": "keerthanadeepu8605@gmail.com",
+    "phone": "+918073716668",
+    "level": "Advanced",
+    "preferred_batch": "Saturday Margam Intensive (04:00 PM)",
+    "message": "vidhushi jyothi prakash",
+    "reference_id": "NATYA-2026-3179",
+    "status": "Confirmed"
+  },
+  {
+    "id": "9cf0d7e7-dc5f-45a6-b6e4-4ffe645ceeff",
+    "created_at": "2026-08-16T16:02:25.725059+00:00",
+    "full_name": "Keerthana purushotham",
+    "email": "keerthanadeepu8605@gmail.com",
+    "phone": "+918073716668",
+    "level": "Beginner",
+    "preferred_batch": "Weekend Morning (Sat-Sun 09:00 AM)",
+    "message": "",
+    "reference_id": "NATYA-2026-7399",
+    "status": "Confirmed"
+  },
+  {
+    "id": "b3792afb-310d-4f84-aa87-448bd1e4409e",
+    "created_at": "2026-08-16T15:45:58.259840+00:00",
+    "full_name": "Rukmini Devi",
+    "email": "rukmini@example.com",
+    "phone": "+91 98840 11223",
+    "level": "Intermediate",
+    "preferred_batch": "Weekend Intensive (Sat-Sun 11:00 AM)",
+    "message": "Excited to begin training",
+    "reference_id": "NATYA-2026-2408",
+    "status": "Confirmed"
+  },
+  {
+    "id": "natya-init-001",
+    "created_at": "2026-08-16T15:17:50.234409+00:00",
+    "full_name": "Ananya Sundaram",
+    "email": "ananya.sundaram@example.com",
+    "phone": "+91 98450 12345",
+    "level": "Beginner",
+    "preferred_batch": "Weekend Morning (Sat-Sun 09:00 AM)",
+    "message": "Excited to begin my classical dance journey from foundational Adavus!",
+    "reference_id": "NATYA-2026-0811",
+    "status": "Confirmed"
+  },
+  {
+    "id": "natya-init-002",
+    "created_at": "2026-08-16T15:17:50.234425+00:00",
+    "full_name": "Meera Raghavan",
+    "email": "meera.raghavan@example.com",
+    "phone": "+91 98840 56789",
+    "level": "Intermediate",
+    "preferred_batch": "Weekday Evening (Tue-Thu 05:30 PM)",
+    "message": "Learned till Jatiswaram earlier, looking forward to Varnam & Abhinaya.",
+    "reference_id": "NATYA-2026-0812",
+    "status": "Confirmed"
+  },
+  {
+    "id": "natya-init-003",
+    "created_at": "2026-08-16T15:17:50.234427+00:00",
+    "full_name": "Priya Venkatesh",
+    "email": "priya.venkat@example.com",
+    "phone": "+91 94440 98765",
+    "level": "Advanced",
+    "preferred_batch": "Saturday Margam Intensive (04:00 PM)",
+    "message": "Preparing for Arangetram recital under guru guidance.",
+    "reference_id": "NATYA-2026-0813",
+    "status": "Confirmed"
+  }
+]
